@@ -1,3 +1,13 @@
+// Command cinch lists regular files under the current directory as JSON Lines.
+// Run it from the directory to scan and save the output outside that tree:
+//
+//	cinch > ../inventory.jsonl
+//
+// Each line contains a relative Path, a Size in bytes and any available
+// checksums. Cinch reads existing checksums from companion files and the
+// user.shatag.sha256 extended attribute. It does not compute or verify them.
+// It skips hidden entries, backup files and directories, checksum files
+// and symbolic links.
 package main
 
 import (
@@ -157,7 +167,10 @@ func cinch() {
 }
 
 func usage(exitCode int) {
-	_, _ = os.Stderr.WriteString("Just run `cinch` under the directory to scan.\n")
+	_, _ = os.Stderr.WriteString("Just run `cinch` under the directory to scan.\n" +
+		"List relative paths, sizes in bytes and available checksums as JSON Lines.\n" +
+		"Save the output outside the directory being scanned:\n" +
+		"  cinch > ../inventory.jsonl\n")
 	os.Exit(exitCode)
 }
 
